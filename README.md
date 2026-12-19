@@ -21,8 +21,8 @@ npm run build      # نسخة الإنتاج في dist/
 npm run preview    # تجربة نسخة الإنتاج محلياً
 ```
 
-## النشر
-مجلد `dist/` ملفات ثابتة فقط، يمكن استضافتها على أي استضافة ثابتة (HTTPS مطلوب لـ Service Worker وOPFS).
+## النشر (GitHub Pages)
+كل رفع للفرع الرئيسي يشغّل الاختبارات ثم ينشر `dist/` تلقائياً عبر `.github/workflows/deploy.yml`. الرابط: https://zain-28a.github.io/gym.coach_dashboard/
 البيانات لا تغادر المتصفح أبداً، فالاستضافة تقدّم ملفات التطبيق فقط.
 
 ## البنية
