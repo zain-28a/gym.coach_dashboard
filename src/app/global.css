@@ -1,0 +1,76 @@
+:root {
+  --brand: #c6ff00;
+  --risk: #ff4d4f;
+  --attn: #f5a524;
+  --good: #2dd4bf;
+  --surface: #1a1c21;
+  --surface-2: #202329;
+  --border: #2e3138;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html, body, #root { height: 100%; }
+body { background: #111215; font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+
+.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+
+/* interactive surfaces */
+.hoverable { transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+.hoverable:hover { border-color: #3a3e46 !important; background-color: var(--surface-2) !important; }
+.hoverable:active { transform: scale(0.995); }
+
+.stat-card { transition: border-color 160ms var(--ease), transform 160ms var(--ease), background-color 160ms var(--ease); cursor: pointer; }
+.stat-card:hover { border-color: rgba(198, 255, 0, 0.45) !important; transform: translateY(-2px); }
+
+/* data table */
+.dt { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+.dt thead th { position: sticky; top: 0; z-index: 2; background: #16181c; color: #9a9ca3; font-weight: 700; text-align: start; padding: 0 12px; height: 38px; border-bottom: 1px solid var(--border); white-space: nowrap; user-select: none; }
+.dt thead th.sortable { cursor: pointer; }
+.dt thead th.sortable:hover { color: #e8e8ea; }
+.dt tbody td { padding: 0 12px; height: 40px; border-bottom: 1px solid #1f2227; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
+.dt tbody tr { transition: background-color 120ms var(--ease); }
+.dt tbody tr.clickable { cursor: pointer; }
+.dt tbody tr:hover { background: #1c1f24; }
+.dt tbody tr.selected { background: rgba(198, 255, 0, 0.06); }
+
+/* quick entry */
+.qe-input input { text-align: center; font-variant-numeric: tabular-nums; }
+.qe-row { transition: background-color 200ms var(--ease), opacity 250ms var(--ease); }
+.qe-row.done { opacity: 0.45; }
+.qe-row.flash { background: rgba(198, 255, 0, 0.08); }
+
+.fade-in { animation: fadeIn 220ms var(--ease); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.nav-link { transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2e3138; border-radius: 10px; border: 2px solid #111215; }
+::-webkit-scrollbar-thumb:hover { background: #3a3e46; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* printing: only #print-root is printed, on white paper */
+#print-root { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; }
+  #root, .mantine-Notifications-root, [data-portal] { display: none !important; }
+  #print-root { display: block; color: #111; font-family: Tajawal, 'Segoe UI', sans-serif; }
+}
+.print-doc { color: #111; background: #fff; font-size: 12.5pt; line-height: 1.55; }
+.print-doc h1 { font-size: 22pt; margin: 0 0 4pt; }
+.print-doc h2 { font-size: 14pt; margin: 14pt 0 6pt; border-bottom: 1.5pt solid #111; padding-bottom: 3pt; }
+.print-doc table { width: 100%; border-collapse: collapse; margin: 6pt 0; }
+.print-doc th, .print-doc td { border-bottom: 0.75pt solid #ccc; padding: 5pt 6pt; text-align: start; }
+.print-doc th { background: #f2f2f2; }
+.print-doc .muted { color: #666; }
+.print-doc .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3pt solid #111; padding-bottom: 8pt; margin-bottom: 12pt; }
+.print-doc .brand { display: inline-block; background: #111; color: #c6ff00; font-weight: 800; padding: 3pt 8pt; border-radius: 4pt; }
+.print-doc .kv { display: grid; grid-template-columns: 1fr 2fr; gap: 6pt 12pt; }
+.print-doc .big { font-size: 20pt; font-weight: 800; }
+.print-doc .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+.print-doc .box { border: 0.75pt solid #ccc; border-radius: 6pt; padding: 8pt; }

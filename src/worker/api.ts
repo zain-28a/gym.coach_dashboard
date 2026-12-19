@@ -42,6 +42,23 @@ export const handlers: Record<string, Handler> = {
       return id;
     }),
   ),
+  'clients.importMany': (env, p) => {
+    backup.snapshot(env.ctx, env.host, 'pre-import');
+    const ctx = env.ctx;
+    return ctx.sql.tx(() => {
+      let n = 0;
+      for (const row of p.rows as { client: clients.ClientInput; subscription: subscriptions.SubInput | null; payment: payments.PaymentInput | null }[]) {
+        const id = clients.create(ctx, row.client);
+        if (row.subscription) {
+          const sid = subscriptions.create(ctx, { ...row.subscription, clientId: id });
+          if (row.payment) payments.create(ctx, { ...row.payment, subscriptionId: sid });
+        }
+        n++;
+      }
+      ctx.log('import', null, 'excel', `${n} clients`);
+      return n;
+    });
+  },
   'clients.update': c((ctx, p) => clients.update(ctx, p.id, p.client)),
   'clients.delete': c((ctx, p) => clients.softDelete(ctx, p.id)),
   'clients.restore': c((ctx, p) => clients.restore(ctx, p.id)),
