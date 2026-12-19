@@ -1,35 +1,9 @@
-# لوحة المدرب · Coach Dashboard
+# Coach Dashboard
 
-تطبيق ويب محلي (PWA) لإدارة أعمال مدرب كمال الأجسام: العملاء، المتابعات والالتزام، الاشتراكات والتجديد، الدفعات والإيرادات، والتقارير.
-يعمل بالكامل دون إنترنت، وكل البيانات محفوظة داخل المتصفح على جهازك (SQLite عبر WASM + OPFS) ولا تُرسل لأي خادم.
+Offline-first PWA for managing a bodybuilding coach's clients, subscriptions and payments. Data stays in the browser (SQLite/OPFS).
 
-- المتطلبات والقرارات: [`docs/PRD.md`](docs/PRD.md)
-- خطة التنفيذ: [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
-
-## الاستخدام
-- المتصفح المدعوم: **Chrome أو Edge** على Windows.
-- بعد أول فتح يمكن تثبيته كتطبيق (أيقونة "تثبيت" في شريط العنوان) ويعمل دون إنترنت.
-- يعمل في نافذة واحدة فقط في كل مرة لحماية البيانات.
-- **صدّر ملف نقل بانتظام** (الإعدادات ← النسخ والنقل): هو نسختك الاحتياطية خارج المتصفح، وبه تنقل البيانات لجهاز آخر.
-
-## التطوير
 ```bash
-npm install
-npm run dev        # http://127.0.0.1:5173 — في وضع التطوير: window.__call('dev.seed', { clients: 120 }) لبيانات تجريبية
-npm test           # اختبارات منطق العمل (Vitest على SQLite حقيقية)
-npm run build      # نسخة الإنتاج في dist/
-npm run preview    # تجربة نسخة الإنتاج محلياً
+npm install && npm run dev   # npm test · npm run build
 ```
 
-## النشر (GitHub Pages)
-كل رفع للفرع الرئيسي يشغّل الاختبارات ثم ينشر `dist/` تلقائياً عبر `.github/workflows/deploy.yml`. الرابط: https://zain-28a.github.io/gym.coach_dashboard/
-البيانات لا تغادر المتصفح أبداً، فالاستضافة تقدّم ملفات التطبيق فقط.
-
-## البنية
-```
-src/worker   منطق العمل + SQLite (Web Worker) — المصدر الوحيد للحقيقة
-src/app      الهيكل، الثيم، الترجمة، الاتصال بالـ worker
-src/features الصفحات: اليوم، العملاء، الاشتراكات، المالية، التقارير، الإعدادات
-src/print    قوالب الطباعة (الإيصالات والتقارير → حفظ كـ PDF)
-tests        اختبارات منطق العمل
-```
+Live: https://zain-28a.github.io/gym.coach_dashboard/
