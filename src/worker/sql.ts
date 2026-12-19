@@ -5,7 +5,7 @@ export type Params = unknown[] | Record<string, unknown>;
 
 export class Sql {
   private depth = 0;
-  constructor(public readonly db: RawDb) {}
+  constructor(public db: RawDb) {}
 
   exec(sql: string): void {
     this.db.exec(sql);
